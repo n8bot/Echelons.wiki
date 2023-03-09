@@ -1110,7 +1110,6 @@ The project's source code and other distributable text-based files are tracked b
       /.vs/
       /.p4ignore
       /*.sln
-      /*.uproject
       /.vsconfig
       ```
 
