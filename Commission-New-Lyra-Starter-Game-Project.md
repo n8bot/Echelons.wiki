@@ -1132,6 +1132,7 @@ The project's source code and other distributable text-based files are tracked b
       *.upk
       *.udk
       *.ubulk
+      *.png
 
       # Directories always ignored anywhere
       **/ArtSource/
