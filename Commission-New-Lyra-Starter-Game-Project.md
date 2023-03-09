@@ -1081,6 +1081,7 @@ The project's source code and other distributable text-based files are tracked b
    1. In the project root directory `C:\UnrealEngine\Echelons`, create a `.gitignore` file
 
       ```
+      # Lyra Starter Game project directories
       /Binaries/
       /Build/
       /Config/
@@ -1107,15 +1108,40 @@ The project's source code and other distributable text-based files are tracked b
       /Plugins/UIExtension/
       /Saved/
       /Source/
+
+      # Visual Studio files and directories
       /.vs/
-      /.p4ignore
-      /*.sln
-      /.vsconfig
+      *.sln
+      .vsconfig
+
+      # Perforce ignore file
+      .p4ignore
+
+      # Bnary file formats
+      *.exe
+      *.dll
+      *.lib
+      *.app
+      *.dylib
+      *.stub
+      *.ipa
+      *.so
+      *.pdb
+      *.uasset
+      *.umap
+      *.upk
+      *.udk
+      *.ubulk
+
+      # Directories always ignored anywhere
+      **/ArtSource/
+      **/Binaries/
+      **/Intermediate/
       ```
 
       > **Note:**
       > 
-      > This will ignore the initial contents of the Lyra Starter Game project, except the files being added now. This `.gitignore` file will need to be kept up to date to ignore binary content as it is added to the project. See Git Configuration Notes later in this document.
+      > This will ignore the initial contents of the Lyra Starter Game project. This `.gitignore` file will need to be kept up to date to ignore specific content as it is added to the project. See Git Configuration Notes later in this document.
 
 
 1. ### Create `.gitattributes`
