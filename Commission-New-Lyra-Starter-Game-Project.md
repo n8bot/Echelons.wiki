@@ -410,20 +410,24 @@ This section closely follows the official directions from Perforce and Epic Game
       # Perforce File Type Mapping Specifications.
       #
       #  TypeMap:	a list of filetype mappings; one per line.
-      #		   Each line has two elements:
+      #		Each line has two elements:
       #
       #  		Filetype: The filetype to use on 'p4 add'.
       #
       #  		Path:     File pattern which will use this filetype.
       #
       # See 'p4 help typemap' for more information.
-      
+
       TypeMap:
+
+          # Project directories that may have generated contents
           +w //.../Binaries/...
           +w //.../Build/...
           +w //.../DerivedDataCache/...
           +w //.../Intermediate/...
           +w //.../Saved/...
+
+          # Application binary files
           binary+w //....exe
           binary+w //....dll
           binary+w //....lib
@@ -433,24 +437,70 @@ This section closely follows the official directions from Perforce and Epic Game
           binary+w //....ipa
           binary+w //....so
           binary+w //....pdb
+
+          # Unreal binary files
           binary+l //....uasset
           binary+l //....umap
           binary+l //....upk
           binary+l //....udk
           binary+l //....ubulk
+
+          # Git/Github directories and files
           +w //.../.git/...
-          +w //....gitignore
+          +w //.../.github/...
           +w //....gitattributes
+          +w //....gitignore
+          +w //....gitmodules
+
+          # Text files tracked by Git
+          +w //.../Documentation/...
           +w //.../Source/...
+          +w //...LICENSE
+          +w //....archive
+          +w //....bat
+          +w //....c
+          +w //....config
+          +w //....cpp
+          +w //....cs
+          +w //....csv
+          +w //....h
+          +w //....hpp
+          +w //....ini
+          +w //....json
+          +w //....m
+          +w //....manifest
+          +w //....md
+          +w //....mm
+          +w //....po
+          +w //....py
+          +w //....sh
+          +w //....txt
+          +w //....uplugin
+          +w //....uproject
+          +w //....xml
+          +w //....yml
+
+          # Special cases
+          binary //....pdf
+          binary //....rtf
+          binary+F //....7z
+          binary+F //....gz
+          binary+F //....rar
+          binary+F //....zip
+
+          # Art sources stored uncompressed
+          +lF //.../ArtSource/...
       ```
 
       > **Note:**
       > 
+      > The inclusion of `Binaries/` (tracking built binaries in version control) is optional and up to the workflow of the team using the server.
+
       > The `.git` related entries are oly needed if Git SCM will be used inside the depot to track code separately from/alongside Perforce. The inclusion of Git repositories directly inside the depot might not be a typical setup.
+      >
+      > Setting all `Source/` directories and text files as writable is optional, to facilitate Git-like workflows for coders.
 
-      > Setting all `/Source/` directories as writable is optional, to facilitate Git-like workflows for coders.
-
-      > The inclusion of `/Binaries/` (and tracking built binaries in general) is optional and up to the workflow of the team using the server.
+      > Art sources — original files used in digital content creation to export game assets — are stored in separate directories alongside the `.uasset`. They are stored uncompressed to facilitate retrieval from backups. Many of these formats have their own compression anyway.
 
    1. Open a terminal in the same directory as `typemap.txt` and run the following command to apply the TypeMap to the server
 
