@@ -8,5 +8,3 @@ The Wiki is for New Users.
 Make yourself feel at home.
 
 (In the future, you will find the latest information for users here.)
-
-### [README.md](https://github.com/n8bot/Echelons/blob/main/README.md)
