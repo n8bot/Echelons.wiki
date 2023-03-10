@@ -6,3 +6,5 @@
 The Wiki is for New Users.
 
 Make yourself feel at home.
+
+(In the future, you will find the latest releases and information for users here.)
