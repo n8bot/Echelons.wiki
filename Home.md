@@ -3,6 +3,6 @@
 >> ### *Echelons of Deception and Survival*
 >>>> #### *Official Wiki*
 
-##### The Wiki is for New Users.
+The Wiki is for New Users.
 
-##### Make yourself feel at home.
+Make yourself feel at home.
