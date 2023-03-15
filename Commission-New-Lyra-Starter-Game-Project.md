@@ -1075,6 +1075,11 @@ The project's source code and other distributable text-based files are tracked b
 
       > **Note:** This sets the option globally for all git repositories on your computer.
 
+      > ![image](https://user-images.githubusercontent.com/22458343/225173250-b570ceed-610c-419d-98b6-3f0a91a9fcb5.png)
+      >>>> ---
+      > **Note:** This option can be set when git is first installed.
+
+
 
 1. ### Create `.gitignore`
 
