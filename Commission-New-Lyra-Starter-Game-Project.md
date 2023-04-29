@@ -363,6 +363,8 @@ This section closely follows the official directions from Perforce and Epic Game
 
    1. **Restart the computer**
 
+   > **Note:** These steps, under the heading *Prepare server for Google Drive real-time backup*, must be performed again if helix server is ever uninstalled and re-installed — so, too, should all other `p4 set` and other commands be verified to be correctly retained after reinstalling helix server.
+
 
 1. ### Create depot
 
