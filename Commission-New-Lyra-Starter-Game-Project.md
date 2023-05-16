@@ -936,6 +936,7 @@ The project will be prepared for multiplayer capabilities using [*Epic Online Se
 - Set up EOS Dev Organization
 - Set up EOS Product
 - Install EOS Artifact
+- Configure EOS Packaging for Linux
 
 
 ## Prerequisites
@@ -1000,7 +1001,7 @@ Complete the EOS-related steps from [Unreal Engine Documentation — **Using Lyr
       >>>> ---
 
 
-1. ### Prepare to Package EOS build for Linux
+1. ### Configure EOS Packaging for Linux
 
    > **Note:**
    > 
