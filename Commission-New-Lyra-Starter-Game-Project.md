@@ -1000,6 +1000,42 @@ Complete the EOS-related steps from [Unreal Engine Documentation — **Using Lyr
       >>>> ---
 
 
+1. ### Prepare to Package EOS build for Linux
+
+   > **Note:**
+   > 
+   > The next two steps involve modifying the Unreal Engine source. These changes must be maintained by you as the engine source is upgraded from version to version. Keep track of the changes in a branch of the UE source on git/GitHub or just track and apply them manually.
+
+   1. Add `Linux` as a whitelisted platform for **OnlineSubsystemEOS** in the Unreal Engine source code plugins directory 
+   
+      `Engine\Plugins\OnlineSubsystemEOS\OnlineSubsystemEOS.uplugin @@ -17,11 +17,12 @@`:
+      ```diff
+                "Type": "Runtime",
+                "LoadingPhase": "Default",
+                "PlatformAllowList": [
+                   "Win64",
+                   "Mac",
+      -            "Android"
+      +            "Android",
+      +            "Linux"
+                ]
+             },
+             {
+                "Name": "OnlineSubsystemEOSPlus",
+                "Type": "Runtime",
+      ```
+
+   1. Copy and rename the **MacEOSHelpers.h** file from **\Engine\Plugins\Online\OnlineSubsystemEOS\Source\OnlineSubsystemEOS\Private\Mac**
+
+      Rename the file to `LinuxEOSHelpers.h` and place it in a directory called `Linux`: `\Engine\Plugins\Online\OnlineSubsystemEOS\Source\OnlineSubsystemEOS\Private\Linux`
+
+   > **Note:** The next step is in the game project itself and should be checked into perforce.
+
+   1. Copy and rename the **WindowsEngine.ini** file from your project configuration from **\Echelons\Config\Windows\Custom\EOS**
+
+      Rename the file to `LinuxEngine.ini` and place it in a directory called `Linux\Custom\EOS`: `\Echelons\Config\Linux\Custom\EOS`
+
+
 ## LyraGameEOS Configuration Notes
 
 Lyra Starter Game is now set up for multiplayer testing with EOS.
@@ -1485,15 +1521,9 @@ A virtual stream for SDK export limits the scope of mainline or a release stream
 
 1. ### Package EOS build for Linux
 
-   1. Follow the same steps as above, but select **Linux** from the **Platforms** menu instead of Windows
+   1. Follow the same steps as above for packaging EOS build, but select **Linux** from the **Platforms** menu instead of Windows
 
-      > **Note:** There is a known issue where packaging LyraGameEOS for Linux does not utilize the EOS subsystem, but instead NULL subsystem. This will be investigated.
-      > 
-      > It could simply be that EOS is not yet available for redistribution to users. See [Epic Developer Resources Documentation: EOS Epic Account Services — **Redistributable installer**](https://dev.epicgames.com/docs/en-US/epic-account-services/crossplay/redistributable-installer).
-      >
-      > It could also be that the EOSSDK library needs to be linked. See [Epic Developer Resources Documentation: EOS Epic Account Services — **Using EOS SDK on Linux**](https://dev.epicgames.com/docs/game-services/platforms/linux)
-
-      > The EOS Dev Auth Tool does not come pre-compiled for Linux. Users wishing to test multiplayer on Linux using a packaged build of the project should use a different authentication method.
+      > **Note:** The EOS Dev Auth Tool does not come pre-compiled for Linux. Users wishing to test multiplayer on Linux using a packaged build of the project should use a different authentication method, or can run the DevAuth server from a Windows machine using the precompiled windows binaries found in the Unreal Engine source on GitHub.
 
 
 1. ### Update and merge upstream changes to Lyra
