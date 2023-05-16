@@ -14,7 +14,7 @@ The result will be a development environment set up on a Windows PC. This main d
 
 - Unreal Engine 5.1.1
 - Lyra Starter Game 5.1.1
-- EOS for Peer2Peer multiplayer (Windows-only at the moment)
+- EOS for Peer2Peer cross-platform multiplayer (Windows and Linux currently tested to work)
   - Non-EOS build for account-less LAN/WAN IP networking
 
 **Backups and Source Control**
