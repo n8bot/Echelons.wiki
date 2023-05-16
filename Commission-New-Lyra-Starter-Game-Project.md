@@ -1032,7 +1032,7 @@ Complete the EOS-related steps from [Unreal Engine Documentation — **Using Lyr
 
    > **Note:** The next step is in the game project itself and should be checked into perforce.
 
-   1. Copy and rename the **WindowsEngine.ini** file from your project configuration from **\Echelons\Config\Windows\Custom\EOS**
+   1. Copy and rename the **WindowsEngine.ini** project configuration file from **\Echelons\Config\Windows\Custom\EOS**
 
       Rename the file to `LinuxEngine.ini` and place it in a directory called `Linux\Custom\EOS`: `\Echelons\Config\Linux\Custom\EOS`
 
@@ -1112,7 +1112,7 @@ The project's source code and other distributable text-based files are tracked b
       git config --global core.autocrlf false
       ```
 
-      > **Note:** This sets the option globally for all git repositories on your computer.
+      > **Note:** This sets the option globally for all git repositories on the computer.
 
       > ![image](https://user-images.githubusercontent.com/22458343/225173250-b570ceed-610c-419d-98b6-3f0a91a9fcb5.png)
       >>>> ---
@@ -1839,6 +1839,6 @@ Be very careful about what is checked-into the depot. Never submit binaries, bui
 
 # Final Notes
 
-The Git repo for the UE source will now have untracked files and folders from the project. There is no need to fork the UE source repo on GitHub, or to push any of these changes to keep. You may disregard them, or add the project folder to the UE source `.gitignore`
+The Git repo for the UE source will now have untracked files and folders from the project. There is no need to fork the UE source repo on GitHub, or to push any of these changes to keep (except possibly the Linux EOS configuration changes). You may disregard them, or add the project folder to the UE source `.gitignore`
 
 `GenerateProjectFiles.bat` needs to be run when new content is added to the project, in order for them to appear in VS 2022 solution explorer.
