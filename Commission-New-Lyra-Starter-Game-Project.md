@@ -1004,7 +1004,7 @@ Complete the EOS-related steps from [Unreal Engine Documentation — **Using Lyr
 
    > **Note:**
    > 
-   > The next two steps involve modifying the Unreal Engine source. These changes must be maintained by you as the engine source is upgraded from version to version. Keep track of the changes in a branch of the UE source on git/GitHub or just track and apply them manually.
+   > The next two steps involve modifying the Unreal Engine source. These changes must be maintained as the engine source is upgraded from version to version. Keep track of the changes in a branch of the UE source on git/GitHub or just track and apply them manually.
 
    1. Add `Linux` as a whitelisted platform for **OnlineSubsystemEOS** in the Unreal Engine source code plugins directory 
    
