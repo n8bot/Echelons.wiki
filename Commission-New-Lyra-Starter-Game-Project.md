@@ -1032,7 +1032,7 @@ Complete the EOS-related steps from [Unreal Engine Documentation — **Using Lyr
 
       Rename the file to `LinuxEOSHelpers.h` and place it in a directory called `Linux`: `\Engine\Plugins\Online\OnlineSubsystemEOS\Source\OnlineSubsystemEOS\Private\Linux`
 
-   > **Note:** The next step is in the game project itself and should be checked into perforce.
+      > **Note:** The next step is in the game project itself and should be checked into perforce.
 
    1. Copy and rename the **WindowsEngine.ini** project configuration file from **\Echelons\Config\Windows\Custom\EOS**
 
