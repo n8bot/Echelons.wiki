@@ -14,7 +14,7 @@ The result will be a development environment set up on a Windows PC. This main d
 
 - Unreal Engine 5.1.1
 - Lyra Starter Game 5.1.1
-- EOS for Peer2Peer cross-platform multiplayer (Windows and Linux currently tested to work)
+- EOS Online Subsystem for Peer2Peer cross-platform multiplayer (Windows and Linux currently tested to work)
   - Non-EOS build for account-less LAN/WAN IP networking
 
 **Backups and Source Control**
@@ -23,7 +23,7 @@ The result will be a development environment set up on a Windows PC. This main d
 - The project's C++ source code will be tracked by Git source control separately, to facilitate collaboration on GitHub. 
   - The state of the git repo will be tracked within the Perforce depot — the `.git/` folder will be submitted in a controlled, manicured state.
 - Google Drive will perform real-time synchronization of the Perforce versioned files, checkpoints, journal, and log. Periodic manual backups must be performed by the administrator.
-- The engine will follow Epic's releases, and will not reside in the project version control — this setup assumes no engine modifications. 
+- The engine will follow Epic's releases, and will not reside in the project version control — this setup assumes no engine modifications (except minor build configuration changes as noted). 
 
 ### External References
 
@@ -59,7 +59,7 @@ The result will be a development environment set up on a Windows PC. This main d
 
 # Install Unreal Engine
 
-Both the [*Unreal Engine Source Code*](https://docs.unrealengine.com/downloading-unreal-engine-source-code) (**engine source**, **UE source**) and an [installed build](https://docs.unrealengine.com/using-an-installed-build-of-unreal-engine) of Unreal Engine, acquired from the [*Epic Games Launcher*](https://store.epicgames.com/download) (**launcher**), are required.
+Both the [*Unreal Engine Source Code*](https://docs.unrealengine.com/downloading-unreal-engine-source-code) (**engine source**, **UE source**) and an [installed build](https://docs.unrealengine.com/using-an-installed-build-of-unreal-engine) of Unreal Engine, acquired from the [*Epic Games Launcher*](https://store.epicgames.com/download) (**launcher**), are required for project maintainers.
  
 The launcher build will be the primary engine for the project. It is also needed to install plugins and content from the [*Epic Games Unreal Engine Marketplace*](https://www.unrealengine.com/marketplace/store) (**marketplace**) to transfer to the engine source when needed. It is used to build project binaries that will be checked into version control.
 
@@ -69,9 +69,9 @@ The engine source code is needed for full multiplayer-capable packaging of the *
 > 
 > The normal Unreal Engine version installed by the Epic Games Launcher is an installed build that has been prepared by Epic Games — there is no need to generate a new installed build, the above link is only for information.
 
-> It is only necessary for the lead maintainer of the game project to acquire both the engine source and the launcher engine build — other contributors, who have no need to package the game project for distribution, do not require the engine source and can work solely with the launcher engine build of UE.
+> It is only necessary for the lead maintainer of the game project to acquire both the engine source and the launcher engine build — other contributors, who have no need to package the game project for distribution using EOS, do not require the engine source and can work solely with the launcher engine build of UE.
 > 
-> The launcher engine allows for EOS-enabled in-editor multiplayer testing. Non-EOS (null subsystem) project builds can also be packaged from the launcher engine, which allows for account-less play over LAN and direct WAN IP — albeit with no NAT punch-through and no server browser.
+> The launcher engine allows for EOS-enabled in-editor multiplayer testing. Non-EOS (null subsystem) project builds can also be packaged from the launcher engine, which allows for account-less play over LAN and direct WAN IP — albeit with no NAT punch-through and no WAN server browser.
 
 ## Objectives
 
@@ -106,7 +106,7 @@ The engine source code is needed for full multiplayer-capable packaging of the *
 
       > ![image](https://user-images.githubusercontent.com/22458343/219999415-d8cebc94-6025-49b0-8fb7-9faefb841b67.png)
       >>>> ---
-      > **Note:** Unreal Engine should be stored on a fast disk for best real-time workflow performance. If drive space is a concern, install just the UE launcher build to an SSD — the UE source build may then be used solely to package the game, and can be kept on a secondary, slower storage disk if needed.
+      > **Note:** Unreal Engine should be stored on a fast disk for best real-time workflow performance. If drive space is a concern, install just the UE launcher build to an SSD — the UE source build may then be used solely to package the game, and can be kept on a secondary, slower storage disk if needed. This will increase packaging times, but save disk space on the main SSD.
 
 
 1. ### Clone Unreal Engine Source Code repository from GitHub
@@ -136,11 +136,11 @@ The engine source code is needed for full multiplayer-capable packaging of the *
 
 # Install and Configure Perforce Server
 
-The overall project's version control will be handled by a free-tier (5 users max) [*Perforce Helix Core*](https://www.perforce.com/products/helix-core) (**Perforce**) server running on the lead maintainer's primary Windows development PC or another PC in their physical control. The server will be accessed locally by the project lead, and remotely by a small team of up to 4 additional core collaborators.
+The overall project's version control will be handled by a free-tier [*Perforce Helix Core*](https://www.perforce.com/products/helix-core) (**Perforce**) server (up to 5 users with 20 workspaces total) running on the lead maintainer's primary Windows development PC (or another PC in their physical control). The server will be accessed locally by the project lead, and remotely by a small team of up to 4 additional core collaborators.
 
 > **Note:** 
 > 
-> Source control for the project's newly-added C++ source code, as well as any distributable text-based content, will be handled with a Git repository hosted on GitHub, in order to facilitate open-source collaboration and familiar workflows for outside collaborators (binary distributable content will be shared via SDK `.zip` files in GitHub releases).
+> Source control for the project's newly-added C++ source code, as well as any distributable text-based content, will be handled with a Git repository hosted on GitHub, in order to facilitate open-source collaboration and familiar workflows for outside collaborators (distributable binary assets will be shared via SDK `.zip` files in GitHub releases to outside collaborators — this excludes the 4 core collaborators, who have full access to all project files via Perforce).
 > 
 > Perforce will also track code changes, but at a less granular level. The local Git repo state (`.git/`) itself will also be tracked in Perforce.
 
@@ -170,7 +170,7 @@ The overall project's version control will be handled by a free-tier (5 users ma
 - [Epic Games Launcher](https://store.epicgames.com/download)
   - [Epic Games user account](https://www.epicgames.com/id/register)
 - Google Drive
-  - Google Drive user account with at least 100 GB free disk space
+  - Google Drive user account with at least 100 GB free disk space (for future room to grow the depot)
 - Unreal Engine Source cloned to `C:\UnrealEngine`
 - Unreal Engine installed via the Epic Games Launcher
 
@@ -647,7 +647,7 @@ This section closely follows the official directions from Perforce and Epic Game
       > 
       > No `.p4ignore` file exists in this stream, so all content from the LyraStarterGame project will be added — including the `Binaries/`, `Intermediate/`, and `DerivedDataCache/` directories. This is intentional — do not add an ignore file to the `lyra` stream.
       > 
-      > It is important to be careful not to inadvertently submit generated files to the workspace, especially at this initial stage — avoid opening Unreal Editor or Visual Studio until both `lyra` and `mainline` streams are fully populated.
+      > It is important to be careful not to inadvertently submit generated files to the workspace, especially at this initial stage — **avoid opening Unreal Editor or Visual Studio until both `lyra` and `mainline` streams are fully populated.**
 
    1. Submit the default changelist
 
@@ -846,7 +846,9 @@ The rest of the configuration is almost exactly as described in [Unreal Engine D
 
    1. Download and install the linux toolchain as described in the above referenced article
 
-      For Unreal Engine 5.1, download here: [cdn.unrealengine.com/CrossToolchain_Linux/v20_clang-13.0.1-centos7.exe](https://cdn.unrealengine.com/CrossToolchain_Linux/v20_clang-13.0.1-centos7.exe)
+      **For Unreal Engine 5.1**, download here: [cdn.unrealengine.com/CrossToolchain_Linux/v20_clang-13.0.1-centos7.exe](https://cdn.unrealengine.com/CrossToolchain_Linux/v20_clang-13.0.1-centos7.exe)
+
+      **For Unreal Engine 5.2**, download here: [cdn.unrealengine.com/CrossToolchain_Linux/v20_clang-13.0.1-centos7.exe](https://cdn.unrealengine.com/CrossToolchain_Linux/v21_clang-15.0.1-centos7.exe)
 
 
 1. ### Build project and open Unreal Editor
@@ -1478,6 +1480,8 @@ Nightly releases can be made directly from mainline. Cycle EOS artifact of mainl
 
 Full release-type streams are copied up to make a full branched stream. The EOS Artifact is changed for each release — not part of the nightly/editor cycle — the release artifacts will have never been used in-editor or for nightly builds. Small patch changes can be made to releases in rare circumstances, in which case the artifact can remain the same and the same stream can be reused. A release stream is major.minor — a patch can be done from the previous major.minor stream. Any resulting bugfixes or changes need to be carefully manually merged — editing the stream spec to allow this, careful not to merge the release EOS artifact. Ideally, bugfixes are just done on `mainline` and put into the next release, but sometimes a patch might be desirable. This will be done on a manual case-by-case basis.
 
+> **Note:** Client compatibility is very sensitive to any changes in packaged content. Any time a release stream is used to create a patch for an existing release, a new EOS artifact ***must*** be cycled in.
+
 A virtual stream for SDK export limits the scope of mainline or a release stream, to facilitate easy zipping up of the binary assets (along with the code and git repos — everything that *can* be shared) in the true state of the stream at the time the nightly or release build was made. (Nightly is less reliable, because theoretically some changes might be made to depot if not careful but just be careful to export SDK at the right time, without getting latest.). The SDK streams can be cycled similar to the EOS artifact. Update the nightly SDK virtual stream as content is added to the project, then cycle that stream in for the release build. That SDK stream now becomes attached to that releases stream, while a new one is copied over for a new nightly sdk stream.
 
 1. ### Package EOS build for Windows
@@ -1487,6 +1491,12 @@ A virtual stream for SDK export limits the scope of mainline or a release stream
    > **Note:** Packaging the game with EOS, or as a dedicated server, requires doing so from the UE source build.
 
    1. Totally clean the perforce workspace (do not apply p4ignore when cleaning)
+
+      > **Note:**
+      > 
+      > It is a good idea to make a new workspace just for nightly/weekly packaging. This way, the binaries and intermediate files can be carried over to save time, and then cleaning the workspace is not necessary.
+      > 
+      > A third maintainer workspace could be created when packaging full release builds, too, so that the nightly/weekly intermediate files are retained for maximum time savings.
 
    1. Run `GenerateProjectFiles.bat` from `C:\UnrealEngine`
 
@@ -1527,7 +1537,7 @@ A virtual stream for SDK export limits the scope of mainline or a release stream
       > **Note:** The EOS Dev Auth Tool does not come pre-compiled for Linux. Users wishing to test multiplayer on Linux using a packaged build of the project should use a different authentication method, or can run the DevAuth server from a Windows machine using the precompiled windows binaries found in the Unreal Engine source on GitHub.
 
 
-1. ### Update and merge upstream changes to Lyra
+1. ### Update and merge upstream changes from Lyra
 
    1. Switch the workspace to the `lyra` stream by dragging-and-dropping the workspace icon from `mainline`
 
@@ -1842,3 +1852,5 @@ Be very careful about what is checked-into the depot. Never submit binaries, bui
 The Git repo for the UE source will now have untracked files and folders from the project. There is no need to fork the UE source repo on GitHub, or to push any of these changes to keep (except possibly the Linux EOS configuration changes). You may disregard them, or add the project folder to the UE source `.gitignore`
 
 `GenerateProjectFiles.bat` needs to be run when new content is added to the project, in order for them to appear in VS 2022 solution explorer.
+
+Perforce stores all text files with only LF (Linux-style) line endings. They are automatically converted to the client's OS style when syncing. This is something to be aware of.
