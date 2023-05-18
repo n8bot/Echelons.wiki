@@ -382,7 +382,7 @@ The LOD settings used by the MetaHumans is not quite suited to the third-person 
 
 ## Objectives
 
-- Chnage IK Retarget source from metahuman to mannequin
+- Change IK Retarget source from metahuman to mannequin
 - Adjust hand IK target offsets and rotations
 - Adjust LOD settings
 - Fix HairStrands packaging
@@ -397,7 +397,7 @@ The LOD settings used by the MetaHumans is not quite suited to the third-person 
 
 ## Procedure
 
-1. ### Chnage IK Retarget source from metahuman to mannequin
+1. ### Change IK Retarget source from metahuman to mannequin
 
    1. Go to `\Content\MetaHumans\Common\Common\` and edit the file `RTG_metahuman`
 
