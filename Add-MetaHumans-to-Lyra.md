@@ -4,7 +4,9 @@
 
 Install any number of MetaHumans into a Lyra Starter Game project, using live retargeting to drive animations.
 
-The end result is not perfect — notably, the animation of the character visibly lags behind what the underlying driving animation is performing. The result is that items in the hands of the MetaHumans will float around a bit as they move.
+The end result is not perfect — ~~notably, the animation of the character visibly lags behind what the underlying driving animation is performing. The result is that items in the hands of the MetaHumans will float around a bit as they move.~~ 
+
+> **Note:** This has been fixed in 5.2!!! Surprisingly the animations do not lag at all now — the gun is firmly planted in the character's hands.
 
 Hand and foot IK will function, and the hand IK targets will be offset very close to their intended goals. Weapons will be at the correct vertical level for the character's height.
 
