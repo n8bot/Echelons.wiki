@@ -387,6 +387,7 @@ The LOD settings used by the MetaHumans is not quite suited to the third-person 
 - Adjust LOD settings
 - Fix HairStrands packaging
 - (Optional) Enable **Allow CPUAccess** to all MetaHuman skeletal meshes
+- (Optional) Fix Hair Card/Helmet material colour
 
 
 ## Prerequisites
@@ -491,6 +492,11 @@ The LOD settings used by the MetaHumans is not quite suited to the third-person 
 
       > ![image](https://user-images.githubusercontent.com/22458343/239151347-466c0442-1c47-4292-88ce-2d45baa79bc5.png)
       >>>> ---
+
+
+1. ### (Optional) Fix Hair Card/Helmet material colour
+
+   See [this tutorial on fixing hair material for higher LOD indices](https://dev.epicgames.com/community/learning/tutorials/BEy9/unreal-engine-making-all-the-metahuman-hair-lod-to-have-the-same-color-again).
 
 
 ## Adjustment notes
