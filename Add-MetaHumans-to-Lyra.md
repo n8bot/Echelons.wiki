@@ -459,7 +459,7 @@ The LOD settings used by the MetaHumans is not quite suited to the third-person 
 
 1. ### Fix HairStrands packaging
 
-   1. In Windows Explorer, go to the project folder `\Echelons\Config\` and edit the file `DefaultEngine.ini`
+   1. In Windows Explorer, go to the project folder `\Echelons\Config\` and edit the file `DefaultGame.ini`
 
    1. Add the following line
 
