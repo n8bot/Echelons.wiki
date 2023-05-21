@@ -6,7 +6,7 @@ Install any number of MetaHumans into a Lyra Starter Game project, using live re
 
 The end result is not perfect — ~~notably, the animation of the character visibly lags behind what the underlying driving animation is performing. The result is that items in the hands of the MetaHumans will float around a bit as they move.~~ 
 
-> **Note:** This has been fixed in 5.2!!! Surprisingly the animations do not lag at all now — the gun is firmly planted in the character's hands.
+> **Note:** This has been ~~fixed~~ alleviated in 5.2!!! Surprisingly the animations do not lag ~~at all~~ as much now — the gun is firmly planted in the character's hands. There is a bit of floating still, and the animations are less smooth.
 
 Hand and foot IK will function, and the hand IK targets will be offset very close to their intended goals. Weapons will be at the correct vertical level for the character's height.
 
@@ -384,7 +384,6 @@ The LOD settings used by the MetaHumans is not quite suited to the third-person 
 
 ## Objectives
 
-- Change IK Retarget source from metahuman to mannequin
 - Adjust hand IK target offsets and rotations
 - Adjust LOD settings
 - Fix HairStrands packaging
@@ -400,21 +399,13 @@ The LOD settings used by the MetaHumans is not quite suited to the third-person 
 
 ## Procedure
 
-1. ### Change IK Retarget source from metahuman to mannequin
+1. ### Adjust hand IK target offsets and rotations
 
    1. Go to `\Content\MetaHumans\Common\Common\` and edit the file `RTG_metahuman`
 
       ```
       /Script/IKRig.IKRetargeter'/Game/MetaHumans/Common/Common/RTG_metahuman.RTG_metahuman'
       ```
-
-   1. On the right in the Details panel change the **Source IKRig Asset** to `IK_Mannequin`
-
-      > ![image](https://user-images.githubusercontent.com/22458343/239143659-aa8266f0-417c-47c0-ac9e-9ec97c133457.png)
-      >>>> ---
-
-
-1. ### Adjust hand IK target offsets and rotations
 
    1. On the bottom right corner in the **Chain Mapping** panel select **LeftArm**
 
@@ -437,8 +428,8 @@ The LOD settings used by the MetaHumans is not quite suited to the third-person 
       Right Hand             | X     | Y        | Z
       ---------------------- | ----- | -------- | -----
       Static Offset          | `0.0`  | `0.0`   | `0.0`
-      Static Local Offset    | `-0.3` | `-0.05` | `-0.3`
-      Static Rotation Offset | `0.0`  | `13.0`  | `3.5`
+      Static Local Offset    | `-0.3` | `0.0`   | `-0.3`
+      Static Rotation Offset | `0.0`  | `14.0`  | `4.0`
 
       > ![image](https://user-images.githubusercontent.com/22458343/239144729-942e1044-e751-4cda-a607-a97f80d28c14.png)
       >>>> ---
