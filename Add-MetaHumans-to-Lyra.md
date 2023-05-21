@@ -491,6 +491,8 @@ The LOD settings used by the MetaHumans is not quite suited to the third-person 
 
    See [this tutorial on fixing hair material for higher LOD indices](https://dev.epicgames.com/community/learning/tutorials/BEy9/unreal-engine-making-all-the-metahuman-hair-lod-to-have-the-same-color-again).
 
+   Default lit; Scraggle=1.5 for all hair cards and helmet material instances.
+
 
 ## Adjustment notes
 
