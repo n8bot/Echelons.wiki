@@ -445,7 +445,7 @@ The LOD settings used by the MetaHumans is not quite suited to the third-person 
 
    1. Edit the left hand goals as desired
 
-      Set **Blend To Source** to `0.0`.
+      Set **Blend to Source** to `0.0`.
 
       |                      | X     | Y     | Z
       ---------------------- | ----- | ----- | -----
@@ -454,6 +454,7 @@ The LOD settings used by the MetaHumans is not quite suited to the third-person 
 
       > ![image](https://user-images.githubusercontent.com/22458343/239144091-43b7bd73-9350-41cc-ae26-f5634d487007.png)
       >>>> ---
+      > **Note:** These values are out of date and shown just for illustration — use *Blend to Source** = `0.0`.
 
    1. Edit the right hand goals as follows
 
@@ -466,6 +467,7 @@ The LOD settings used by the MetaHumans is not quite suited to the third-person 
 
       > ![image](https://user-images.githubusercontent.com/22458343/239144729-942e1044-e751-4cda-a607-a97f80d28c14.png)
       >>>> ---
+      > **Note:** These values are out of date and shown just for illustration — use *Blend to Source** = `0.0`.
 
 
 1. ### Adjust LOD settings
