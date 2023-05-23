@@ -402,6 +402,21 @@ The LOD settings used by the MetaHumans is not quite suited to the third-person 
 
 ## Procedure
 
+1. ### (Method 1) Enable **Copy Pose From Mesh**
+
+   1. Go to `\Content\MetaHumans\Common\Common\` and edit the file `RTG_metahuman_base_skel_AnimBP.RTG_metahuman_base_skel_AnimBP`
+
+      ```
+      /Script/Engine.AnimBlueprint'/Game/MetaHumans/Common/Common/RTG_metahuman_base_skel_AnimBP.RTG_metahuman_base_skel_AnimBP'
+      ```
+
+   1. Replace the **Retarget Pose From Mesh** node with a **Copy Pose From Mesh** node
+      
+      > ![image](https://github.com/n8bot/Echelons/assets/22458343/99696b64-ae9b-49c6-9609-227e7a0f5eb9)
+      >>>> ---
+      > **Note:** The checked boxes on the left are not required but may help in the future...
+
+
 1. ### (Method 2) Adjust hand IK target offsets and rotations
 
    > **Note:** This method is not needed for Lyra->MetaHuman, because **Copy Pose From Mesh** is more performant.
