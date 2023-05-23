@@ -4,11 +4,13 @@
 
 Install any number of MetaHumans into a Lyra Starter Game project, using live retargeting to drive animations.
 
-The end result is not perfect — ~~notably, the animation of the character visibly lags behind what the underlying driving animation is performing. The result is that items in the hands of the MetaHumans will float around a bit as they move.~~ 
+The end result is not perfect — notably, the animation of the character visibly lags behind what the underlying driving animation is performing. The result is that items in the hands of the MetaHumans will float around a bit as they move.
 
-> **Note:** This has been ~~fixed~~ alleviated in 5.2!!! Surprisingly the animations do not lag ~~at all~~ as much now — the gun is firmly planted in the character's hands. There is a bit of floating still, and the animations are less smooth.
+> **Note:** This has been fixed alleviated in 5.2!!! Surprisingly the animations do not lag as much now — the gun is firmly planted in the character's hands. There is a bit of floating still, and the animations are less smooth.
 
-Hand and foot IK will function, and the hand IK targets will be offset very close to their intended goals. Weapons will be at the correct vertical level for the character's height.
+Two methods for retargeting can be employed. The first documented method used IK retargeting, which is actually more suitable for non-like skeletons.
+
+Another easy method, which this document has recently been updated to show, is **Copy Pose From Mesh** instead of IK retargeting (**Retarget Pose From Mesh**).
 
 A known issue is that the longer weapons' butt stocks will clip into the shoulders of smaller MetaHumans. This is to be investigated and remedied in the future. The guide will be updated if/when this is fixed.
 
@@ -384,7 +386,8 @@ The LOD settings used by the MetaHumans is not quite suited to the third-person 
 
 ## Objectives
 
-- Adjust hand IK target offsets and rotations
+- (Method 1) Enable **Copy Pose From Mesh**
+- (Method 2) Adjust hand IK target offsets and rotations
 - Adjust LOD settings
 - Fix HairStrands packaging
 - (Optional) Enable **Allow CPUAccess** to all MetaHuman skeletal meshes
@@ -399,7 +402,9 @@ The LOD settings used by the MetaHumans is not quite suited to the third-person 
 
 ## Procedure
 
-1. ### Adjust hand IK target offsets and rotations
+1. ### (Method 2) Adjust hand IK target offsets and rotations
+
+   > **Note:** This method is not needed for Lyra->MetaHuman, because **Copy Pose From Mesh** is more performant.
 
    1. Go to `\Content\MetaHumans\Common\Common\` and edit the file `RTG_metahuman`
 
@@ -407,17 +412,29 @@ The LOD settings used by the MetaHumans is not quite suited to the third-person 
       /Script/IKRig.IKRetargeter'/Game/MetaHumans/Common/Common/RTG_metahuman.RTG_metahuman'
       ```
 
+   1. Reset the pose in the IK retargeter
+
+      > ![image](https://github.com/n8bot/Echelons/assets/22458343/7f541cf8-01c0-4422-b143-da9c35f7b525)
+      >>>> ---
+      > **Note:** 
+      > 
+      > This was causing problems with IK hand alignment, because the reference pose was not the natural Mannequin/MetaHuman pose. Make sure when you blend from 0.0 to 1.0 on that slider, the pose doesn't change much, if at all. The arms shouldn't flap up and down.
+
+      > A previous version of this guide neglected to reset this difference in reference pose, and the subsequent offset figures given are now invalid. If you need to use IK retargeting offsets, follow the gist of these steps below and discover your own offset values for your specific needs.
+
+
    1. On the bottom right corner in the **Chain Mapping** panel select **LeftArm**
 
       > ![image](https://user-images.githubusercontent.com/22458343/239143960-b575602d-5043-4c2b-8ae3-0e6352194382.png)
       >>>> ---
 
-   1. Edit the left hand goals as follows
+   1. Edit the left hand goals as desired
 
-      Left Hand              | X     | Y     | Z
+      Set **Blend To Source** to `0.0`.
+
+      |                      | X     | Y     | Z
       ---------------------- | ----- | ----- | -----
-      Static Offset          | `0.0` | `0.0` | `0.0`
-      Static Local Offset    | `0.0` | `0.6` | `4.3`
+      Static Local Offset    | `0.0` | `0.0` | `0.0`
       Static Rotation Offset | `0.0` | `0.0` | `0.0`
 
       > ![image](https://user-images.githubusercontent.com/22458343/239144091-43b7bd73-9350-41cc-ae26-f5634d487007.png)
@@ -425,11 +442,12 @@ The LOD settings used by the MetaHumans is not quite suited to the third-person 
 
    1. Edit the right hand goals as follows
 
-      Right Hand             | X     | Y        | Z
-      ---------------------- | ----- | -------- | -----
-      Static Offset          | `0.0`  | `0.0`   | `0.0`
-      Static Local Offset    | `-0.3` | `0.0`   | `-0.3`
-      Static Rotation Offset | `0.0`  | `14.0`  | `4.0`
+      Set **Blend To Source** to `0.0`.
+
+      |                      | X     | Y     | Z
+      ---------------------- | ----- | ----- | -----
+      Static Local Offset    | `0.0` | `0.0` | `0.0`
+      Static Rotation Offset | `0.0` | `0.0` | `0.0`
 
       > ![image](https://user-images.githubusercontent.com/22458343/239144729-942e1044-e751-4cda-a607-a97f80d28c14.png)
       >>>> ---
