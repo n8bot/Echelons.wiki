@@ -6,7 +6,7 @@ Install any number of MetaHumans into a Lyra Starter Game project, using live re
 
 The end result is not perfect — notably, the animation of the character visibly lags behind what the underlying driving animation is performing. The result is that items in the hands of the MetaHumans will float around a bit as they move.
 
-> **Note:** This has been fixed alleviated in 5.2!!! Surprisingly the animations do not lag as much now — the gun is firmly planted in the character's hands. There is a bit of floating still, and the animations are less smooth.
+> **Note:** This has been alleviated in 5.2!!! Surprisingly the animations do not lag as much now — the gun is firmly planted in the character's hands. There is a bit of floating still, and the animations are less smooth.
 
 Two methods for retargeting can be employed. The first documented method used IK retargeting, which is actually more suitable for non-like skeletons.
 
