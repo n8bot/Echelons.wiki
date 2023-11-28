@@ -848,7 +848,7 @@ The rest of the configuration is almost exactly as described in [Unreal Engine D
 
       **For Unreal Engine 5.1**, download here: [cdn.unrealengine.com/CrossToolchain_Linux/v20_clang-13.0.1-centos7.exe](https://cdn.unrealengine.com/CrossToolchain_Linux/v20_clang-13.0.1-centos7.exe)
 
-      **For Unreal Engine 5.2**, download here: [cdn.unrealengine.com/CrossToolchain_Linux/v20_clang-13.0.1-centos7.exe](https://cdn.unrealengine.com/CrossToolchain_Linux/v21_clang-15.0.1-centos7.exe)
+      **For Unreal Engine 5.2**, download here: [cdn.unrealengine.com/CrossToolchain_Linux/v21_clang-15.0.1-centos7.exe](https://cdn.unrealengine.com/CrossToolchain_Linux/v21_clang-15.0.1-centos7.exe)
 
 
 1. ### Build project and open Unreal Editor
